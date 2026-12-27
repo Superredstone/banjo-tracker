@@ -32,6 +32,7 @@ function fill(text, values) {
 // ---- Page ----
 if (typeof document !== 'undefined') {
   const KEY = 'banjo-completionist:' + GAME.id;
+  const SPOILER_KEY = KEY + ':no-spoilers';
   const T = LANG.ui;
   const $ = (id) => document.getElementById(id);
   const known = new Set(GAME.items.map((i) => i.id));
@@ -145,13 +146,16 @@ if (typeof document !== 'undefined') {
         box.type = 'checkbox';
         box.value = item.id;
         const words = el('span', 'min-w-0 flex-1');
-        const hintText = el('span', 'block text-[0.95rem] leading-snug text-dim', hint);
-        hintText.id = 'hint-' + item.id;
         const nameText = el('span', 'name', name);
         nameText.id = 'name-' + item.id;
         box.setAttribute('aria-labelledby', nameText.id);
-        box.setAttribute('aria-describedby', hintText.id);
-        words.append(nameText, hintText);
+        words.append(nameText);
+        if (!$('no-spoilers').checked) {
+          const hintText = el('span', 'block text-[0.95rem] leading-snug text-dim', hint);
+          hintText.id = 'hint-' + item.id;
+          box.setAttribute('aria-describedby', hintText.id);
+          words.append(hintText);
+        }
         label.append(box, words);
         if (item.value) label.append(el('span', 'font-bold text-honey', fill(T.noteValue, { n: item.value })));
         const li = el('li');
@@ -211,6 +215,11 @@ if (typeof document !== 'undefined') {
 
   $('hide').addEventListener('change', (e) => document.body.classList.toggle('hide-done', e.target.checked));
 
+  $('no-spoilers').addEventListener('change', (e) => {
+    try { localStorage.setItem(SPOILER_KEY, e.target.checked ? '1' : ''); } catch { /* still applies until reload */ }
+    renderWorld();
+  });
+
   $('export').addEventListener('click', () => {
     const url = URL.createObjectURL(new Blob([serialize(GAME, done)], { type: 'application/json' }));
     const a = el('a');
@@ -251,5 +260,7 @@ if (typeof document !== 'undefined') {
   buildFrame();
   load();
   $('hide').checked = false; // Firefox restores form state on reload
+  // On unless the player turned it off, which stores an empty string.
+  try { $('no-spoilers').checked = localStorage.getItem(SPOILER_KEY) !== ''; } catch { $('no-spoilers').checked = true; }
   renderWorld();
 }

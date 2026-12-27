@@ -13,6 +13,7 @@ var LANG = {
     categoryTotals: 'Totals by category',
     worlds: 'Worlds',
     hideCompleted: 'Hide completed',
+    noSpoilers: 'No spoilers',
     export: 'Export save',
     import: 'Import save',
     allDone: 'Guh-huh! All done here.',
