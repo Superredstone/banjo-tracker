@@ -48,7 +48,7 @@
   .tab[aria-current] { @apply border-honey font-bold; }
 
   /* Same colours as the lettering in the guide */
-  .world-title { font: 2.75rem/1 "Titan One", "Arial Black", sans-serif; color: #f0482a; text-transform: uppercase; text-shadow: -2px -2px 0 #ffd23f, 2px 3px 0 #3a1a06; }
+  .world-title { font: min(2.75rem, 9vw)/1 "Titan One", "Arial Black", sans-serif; color: #f0482a; text-transform: uppercase; text-shadow: -2px -2px 0 #ffd23f, 2px 3px 0 #3a1a06; }
   .button { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/40 bg-night px-3 text-base hover:border-honey; }
   .button:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
   .status { @apply w-full bg-night px-4 py-2 empty:hidden; }

@@ -19,6 +19,7 @@ Download or clone this repository and open `index.html` in a browser. There is n
 
 - **Progress at a glance:** an overall percentage, totals for each category and a count for each world.
 - **No spoilers by default:** you see only the item names. Turn off *No spoilers* to get a hint for each one.
+- **Guide links:** each world links to its [StrategyWiki](https://strategywiki.org/wiki/Banjo-Tooie) walkthrough page.
 - **Hide completed:** show only what is left to find.
 - **Saved as you go:** progress stays in your browser. Export it to a file to back it up or move it to another one.
 - **Works on phones:** the layout adapts to small screens.

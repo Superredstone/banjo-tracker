@@ -3,6 +3,12 @@
 var GAME = {
   id: 'tooie',
   worlds: ["sm", "ioh", "mt", "ggm", "ww", "jrl", "tdl", "gi", "hfp", "ccl", "ck"],
+  // StrategyWiki page names, one per world.
+  guides: {
+    sm: 'Spiral_Mountain', ioh: "Isle_o'_Hags", mt: 'Mayahem_Temple', ggm: 'Glitter_Gulch_Mine', ww: 'Witchyworld',
+    jrl: "Jolly_Roger's_Lagoon", tdl: 'Terrydactyland', gi: 'Grunty_Industries', hfp: 'Hailfire_Peaks',
+    ccl: 'Cloud_Cuckooland', ck: 'Cauldron_Keep',
+  },
   categories: ["jiggy", "note", "jinjo", "glowbo", "page", "honeycomb", "quest", "move", "humba", "mumbo", "silo", "world", "boss", "game", "item"],
   items: [
     // sm

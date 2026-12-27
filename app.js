@@ -126,6 +126,7 @@ if (typeof document !== 'undefined') {
     $('world-name').replaceChildren(world === 'sm' ? el('span', 'world-title', LANG.worlds[world])
       : picture('titles/' + world, 'max-h-24 w-auto max-w-full', LANG.worlds[world]));
     $('world-art').src = 'img/worlds/' + world + '.webp';
+    $('guide').href = 'https://strategywiki.org/wiki/Banjo-Tooie/' + GAME.guides[world];
     $('panels').replaceChildren();
     for (const category of GAME.categories) {
       const items = GAME.items.filter((i) => i.world === world && i.category === category);

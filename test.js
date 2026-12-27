@@ -28,6 +28,7 @@ for (const w of GAME.worlds.filter((w) => !['sm', 'ck'].includes(w))) {
 assert.deepEqual(Object.keys(LANG.items).sort(), [...ids].sort());
 for (const [id, text] of Object.entries(LANG.items)) assert.ok(text.length === 2 && text[0] && text[1], id);
 assert.deepEqual(Object.keys(LANG.worlds), GAME.worlds);
+assert.deepEqual(Object.keys(GAME.guides), GAME.worlds);
 assert.deepEqual(Object.keys(LANG.categories), GAME.categories);
 for (const [, key] of read('index.html').matchAll(/data-(?:text|label|alt)="(\w+)"/g)) assert.ok(LANG.ui[key], key);
 for (const [, key] of read('app.js').matchAll(/\bT\.(\w+)/g)) assert.ok(LANG.ui[key], key);
