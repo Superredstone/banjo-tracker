@@ -15,6 +15,8 @@ var LANG = {
     hideCompleted: 'Hide completed',
     noSpoilers: 'No spoilers',
     guide: 'StrategyWiki guide',
+    itemGuide: 'Guide',
+    itemGuideSpoken: 'Guide: {name}',
     export: 'Export save',
     import: 'Import save',
     allDone: 'Guh-huh! All done here.',

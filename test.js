@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const read = (file) => fs.readFileSync(__dirname + '/' + file, 'utf8');
-const { GAME, LANG, serialize, parseSave, count, percent, fill } = vm.runInThisContext(
+const { GAME, LANG, serialize, parseSave, count, percent, fill, guideUrl } = vm.runInThisContext(
   '(() => {' + ['data/tooie.js', 'lang/en.js', 'app.js'].map(read).join('\n') +
-  '\nreturn { GAME, LANG, serialize, parseSave, count, percent, fill }; })()');
+  '\nreturn { GAME, LANG, serialize, parseSave, count, percent, fill, guideUrl }; })()');
 
 // Data
 const ids = GAME.items.map((i) => i.id);
@@ -56,4 +56,8 @@ assert.equal(percent(GAME.items, new Set()), 0);
 assert.equal(percent(GAME.items, new Set(ids)), 100);
 assert.equal(percent(GAME.items, new Set(ids.slice(1))), 99, 'never 100% early');
 assert.equal(fill('{a}/{b}', { a: 1, b: 2 }), '1/2');
+
+// Guide links
+assert.equal(guideUrl('mt'), 'https://strategywiki.org/wiki/Banjo-Tooie/Mayahem_Temple');
+assert.equal(guideUrl('mt', 'Mini-Sub, x'), guideUrl('mt') + '#:~:text=Mini%2DSub%2C%20x');
 console.log('ok', ids.length, 'items');

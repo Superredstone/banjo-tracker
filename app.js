@@ -29,6 +29,13 @@ function fill(text, values) {
   return text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 }
 
+// With text, asks the browser to jump to it on the page. If the text is not there, the page opens at the top.
+function guideUrl(world, text) {
+  const url = 'https://strategywiki.org/wiki/Banjo-Tooie/' + GAME.guides[world];
+  // A bare hyphen has its own meaning in a text fragment.
+  return text ? url + '#:~:text=' + encodeURIComponent(text).replace(/-/g, '%2D') : url;
+}
+
 // ---- Page ----
 if (typeof document !== 'undefined') {
   const KEY = 'banjo-completionist:' + GAME.id;
@@ -126,7 +133,7 @@ if (typeof document !== 'undefined') {
     $('world-name').replaceChildren(world === 'sm' ? el('span', 'world-title', LANG.worlds[world])
       : picture('titles/' + world, 'max-h-24 w-auto max-w-full', LANG.worlds[world]));
     $('world-art').src = 'img/worlds/' + world + '.webp';
-    $('guide').href = 'https://strategywiki.org/wiki/Banjo-Tooie/' + GAME.guides[world];
+    $('guide').href = guideUrl(world);
     $('panels').replaceChildren();
     for (const category of GAME.categories) {
       const items = GAME.items.filter((i) => i.world === world && i.category === category);
@@ -159,6 +166,14 @@ if (typeof document !== 'undefined') {
         }
         label.append(box, words);
         if (item.value) label.append(el('span', 'font-bold text-honey', fill(T.noteValue, { n: item.value })));
+        if (!$('no-spoilers').checked) {
+          const link = el('a', 'text-honey underline', T.itemGuide);
+          link.href = guideUrl(world, name);
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.setAttribute('aria-label', fill(T.itemGuideSpoken, { name }));
+          label.append(link);
+        }
         const li = el('li');
         li.append(label);
         list.append(li);
