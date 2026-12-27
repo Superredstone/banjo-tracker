@@ -3,106 +3,74 @@
 @source "./app.js";
 
 @font-face { font-family: "Titan One"; src: url("fonts/titan-one.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
 @theme {
-  --font-display: "Titan One", "Arial Black", sans-serif;
-  --font-sans: "Baloo 2", "Trebuchet MS", sans-serif;
+  --font-sans: "Trebuchet MS", "Fira Sans", "Noto Sans", sans-serif;
   --color-honey: #ffd23f;
-  --color-bark: #3b1d08;
-  --color-bark-soft: #6b4220;
-  --color-parchment: #fff0c9;
+  --color-night: #14110f;
+  --color-dim: #c9bfb0;
 }
 
 @layer base {
-  /* Each world paints its own sky, hills and accent. */
-  body { --sky: #58b7f2; --haze: #c9ecff; --far: #6cbb4a; --near: #3f8a2c; --accent: #2c7a1f; }
-  body[data-world="ioh"] { --sky: #4a90d9; --haze: #ffe3b0; --far: #a5b84c; --near: #6b7f2b; --accent: #8a4b12; }
-  body[data-world="mt"] { --sky: #f2a541; --haze: #ffe9a8; --far: #7fa53a; --near: #47701f; --accent: #a8431a; }
-  body[data-world="ggm"] { --sky: #3a2f52; --haze: #8a6a5a; --far: #6b4a8a; --near: #3f2b2b; --accent: #5c3a86; }
-  body[data-world="ww"] { --sky: #43206b; --haze: #d1569b; --far: #7a2f86; --near: #371a50; --accent: #a11f63; }
-  body[data-world="jrl"] { --sky: #1a7fb0; --haze: #9be8e4; --far: #1b8f97; --near: #0b4f6b; --accent: #0c5f80; }
-  body[data-world="tdl"] { --sky: #d97a3a; --haze: #ffd79a; --far: #8a5a34; --near: #4f3a20; --accent: #7a3d14; }
-  body[data-world="gi"] { --sky: #5d6b52; --haze: #c7cf8a; --far: #57604f; --near: #30382d; --accent: #4a5a22; }
-  body[data-world="hfp"] { --sky: #b32d1a; --haze: #ffc58a; --far: #6fb3dc; --near: #8a2412; --accent: #a32a12; }
-  body[data-world="ccl"] { --sky: #6fa8ff; --haze: #ffd9f3; --far: #b98af0; --near: #7a4fc0; --accent: #6a3bb0; }
-  body[data-world="ck"] { --sky: #1c2a1c; --haze: #5f8a3a; --far: #3b4a3b; --near: #161d1a; --accent: #35521c; }
+  body[data-world="sm"] { --scene: url("img/backgrounds/sm.webp"); }
+  body[data-world="ioh"] { --scene: url("img/backgrounds/ioh.webp"); }
+  body[data-world="mt"] { --scene: url("img/backgrounds/mt.webp"); }
+  body[data-world="ggm"] { --scene: url("img/backgrounds/ggm.webp"); }
+  body[data-world="ww"] { --scene: url("img/backgrounds/ww.webp"); }
+  body[data-world="jrl"] { --scene: url("img/backgrounds/jrl.webp"); }
+  body[data-world="tdl"] { --scene: url("img/backgrounds/tdl.webp"); }
+  body[data-world="gi"] { --scene: url("img/backgrounds/gi.webp"); }
+  body[data-world="hfp"] { --scene: url("img/backgrounds/hfp.webp"); }
+  body[data-world="ccl"] { --scene: url("img/backgrounds/ccl.webp"); }
+  body[data-world="ck"] { --scene: url("img/backgrounds/ck.webp"); }
 
-  body {
-    @apply min-h-screen font-sans text-lg text-white antialiased;
-    background:
-      radial-gradient(60% 13rem at 15% 100%, var(--near) 98%, transparent) fixed,
-      radial-gradient(55% 17rem at 85% 100%, var(--near) 98%, transparent) fixed,
-      radial-gradient(70% 26rem at 50% 100%, var(--far) 98%, transparent) fixed,
-      linear-gradient(var(--sky), var(--haze)) fixed,
-      var(--sky);
+  body { @apply min-h-screen bg-night font-sans text-lg text-white; }
+  /* A fixed layer instead of background-attachment, which iOS ignores */
+  body::before {
+    @apply fixed inset-0 -z-10;
+    content: "";
+    background: linear-gradient(rgb(20 17 15 / 0.62), rgb(20 17 15 / 0.62)), var(--scene) center / cover;
   }
-  :focus-visible { outline: 4px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 8px var(--color-bark); }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   [hidden] { display: none !important; }
 }
 
 @layer components {
-  .logo {
-    @apply block font-display text-[clamp(2.75rem,11vw,6.5rem)] leading-none text-honey;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 0.16em #1d3f9e;
-    filter: drop-shadow(0 0.045em 0 #0c1d52) drop-shadow(0 0.05em 0 #0c1d52);
-    transform: rotate(-2deg);
-  }
-  .tagline { @apply relative mt-3 inline-block sm:mt-4 rounded-lg border-4 border-bark px-5 py-1 font-display text-lg text-parchment sm:text-2xl; transform: rotate(1deg); }
+  .meter { @apply flex h-3 w-full gap-0.5; }
+  .cell { @apply flex-1 bg-black/70; }
+  .cell.full { @apply bg-honey; }
 
-  /* Painted wood: grain lines over planks */
-  .board, .plank, .tagline, .button, .tab, .status, .world-title {
-    background:
-      repeating-linear-gradient(2deg, transparent 0 9px, rgb(59 29 8 / 0.16) 9px 10px, transparent 10px 17px, rgb(255 220 150 / 0.07) 17px 18px),
-      linear-gradient(#8f5526, #6e3c16);
-  }
-  .board { @apply rounded-3xl border-4 border-bark; box-shadow: inset 0 3px 0 rgb(255 220 150 / 0.35), 0 8px 0 rgb(0 0 0 / 0.35); }
-
-  .icon { stroke: #4a2408; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-
-  .meter { @apply flex w-full flex-1 basis-60 gap-0.5; }
-  .cell { @apply aspect-[7/8] min-w-0 max-w-10 flex-1 bg-black/45; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-  .cell.full { background: radial-gradient(circle at 35% 30%, #fff4b0, #ffc52e 45%, #e58a00); }
-
-  .tab { @apply flex flex-col items-center rounded-xl border-4 border-bark px-3 py-1 font-bold leading-tight whitespace-nowrap text-parchment hover:brightness-125; }
-  .tab-count { @apply text-base font-semibold text-honey; }
+  .tab { @apply flex items-baseline gap-2 border-b-4 border-transparent px-2.5 pt-2.5 pb-1.5 text-base whitespace-nowrap hover:bg-white/10; }
+  .tab:focus-visible { outline-offset: -3px; }
+  .tab-count { @apply text-sm text-dim; }
+  .tab.complete .tab-count { @apply text-honey; }
   .tab.complete .tab-count::before { content: "★ "; }
-  .tab[aria-current] { @apply border-white bg-none text-white; background: var(--accent); }
+  .tab[aria-current] { @apply border-honey font-bold; }
 
-  .world-title { @apply rounded-xl border-4 border-bark px-4 py-1 font-display text-2xl sm:text-3xl; background: var(--accent); }
-  .button { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border-4 border-bark px-3 font-bold text-parchment hover:brightness-125 active:translate-y-0.5; }
-  .button:has(:focus-visible) { outline: 4px solid #fff; outline-offset: 2px; }
-  .status { @apply w-full rounded-xl border-4 border-bark px-4 py-2 font-bold empty:hidden; }
+  /* Same colours as the lettering in the guide */
+  .world-title { font: 2.75rem/1 "Titan One", "Arial Black", sans-serif; color: #f0482a; text-transform: uppercase; text-shadow: -2px -2px 0 #ffd23f, 2px 3px 0 #3a1a06; }
+  .button { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 border border-white/40 bg-night px-3 text-base hover:border-honey; }
+  .button:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+  .status { @apply w-full bg-night px-4 py-2 empty:hidden; }
 
-  .panel { @apply mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-2xl border-4 border-bark bg-parchment text-bark; box-shadow: 0 6px 0 rgb(0 0 0 / 0.35); }
-  .plank { @apply flex items-center gap-2 border-b-4 border-bark px-3 py-2 font-display text-xl leading-tight text-white; }
-  .plank:focus-visible { outline-offset: -4px; }
+  .panel { @apply mb-5 inline-block w-full break-inside-avoid bg-night/90; }
+  .panel-title { @apply flex items-center gap-3 border-b border-white/20 px-3 py-2 text-xl font-bold; }
+  .panel-title:focus-visible { outline-offset: -3px; }
   .panel-count { @apply ml-auto text-honey; }
-  .row { @apply flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 hover:bg-amber-200/70; }
+  .row { @apply flex cursor-pointer items-start gap-3 px-2 py-1.5 hover:bg-white/10; }
   .name { @apply block leading-snug font-bold; }
-  .row:has(:checked) .name { @apply text-bark-soft; }
+  .row:has(:checked) .name { @apply text-honey; }
 
-  /* An empty jigsaw slot that turns into a golden piece */
-  .tick {
-    --piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 9h7a4 4 0 1 1 8 0h7v7a4 4 0 1 0 0 8v4H5v-6a4 4 0 1 0 0-7z' fill='%23fffaf0' stroke='%236b4220' stroke-width='2.5' stroke-dasharray='3 2'/%3E%3C/svg%3E");
-    @apply size-9 shrink-0 cursor-pointer appearance-none rounded-md;
-    background: var(--piece) center / contain no-repeat;
-  }
-  .tick:checked {
-    --piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23fff1a0'/%3E%3Cstop offset='.45' stop-color='%23ffc52e'/%3E%3Cstop offset='1' stop-color='%23e58a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 9h7a4 4 0 1 1 8 0h7v7a4 4 0 1 0 0 8v4H5v-6a4 4 0 1 0 0-7z' fill='url(%23g)' stroke='%234a2408' stroke-width='2.5'/%3E%3Cpath d='M11 18l4 4 7-8' fill='none' stroke='%234a2408' stroke-width='3'/%3E%3C/svg%3E");
-  }
-  .tick:focus-visible { outline: 4px solid #1d3f9e; outline-offset: 0; box-shadow: none; }
+  /* A faded Jiggy that lights up when collected */
+  .tick { @apply size-8 shrink-0 cursor-pointer appearance-none; background: url("img/icons/jiggy.webp") center / contain no-repeat; filter: grayscale(1); opacity: 0.45; }
+  .tick:checked { filter: none; opacity: 1; }
+  .tick:focus-visible { opacity: 1; }
 
   .all-done { @apply hidden px-4 pb-3 font-bold; }
   .hide-done .row:has(:checked) { display: none; }
   .hide-done .panel.complete .all-done { display: block; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .tick:checked { animation: pop 0.3s ease-out; }
-  @keyframes pop { 40% { transform: scale(1.35) rotate(-12deg); } }
-}
 @media (forced-colors: active) {
-  .tick { appearance: auto; background: none; }
+  .tick { appearance: auto; background: none; filter: none; opacity: 1; }
 }

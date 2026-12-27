@@ -44,14 +44,11 @@ if (typeof document !== 'undefined') {
     if (text) node.textContent = text;
     return node;
   };
-  const icon = (category, className) => {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    svg.setAttribute('class', 'icon ' + className);
-    svg.setAttribute('aria-hidden', 'true');
-    use.setAttribute('href', '#i-' + category);
-    svg.append(use);
-    return svg;
+  const picture = (src, className, alt = '') => {
+    const img = el('img', className);
+    img.src = 'img/' + src + '.webp';
+    img.alt = alt;
+    return img;
   };
   const ratio = (c) => fill(T.ratio, c);
   const spoken = (name, c) => name + ', ' + fill(T.ratioSpoken, c);
@@ -94,16 +91,15 @@ if (typeof document !== 'undefined') {
     document.documentElement.lang = LANG.code;
     document.title = T.pageTitle;
     document.querySelectorAll('[data-text]').forEach((n) => { n.textContent = T[n.dataset.text]; });
+    document.querySelectorAll('[data-alt]').forEach((n) => { n.alt = T[n.dataset.alt]; });
     document.querySelectorAll('[data-label]').forEach((n) => n.setAttribute('aria-label', T[n.dataset.label]));
 
     for (const category of GAME.categories) {
-      const li = el('li', 'flex items-center gap-2 rounded-xl bg-black/25 px-2.5 py-1.5');
-      const words = el('span', 'min-w-0 leading-tight');
-      words.append(el('span', 'block text-[0.8rem] font-semibold', LANG.categories[category]));
-      const total = el('span', 'block font-display text-lg text-honey');
+      const li = el('li', 'flex items-center gap-1.5');
+      li.title = LANG.categories[category];
+      const total = el('span', 'font-bold');
       total.id = 'total-' + category;
-      words.append(total);
-      li.append(icon(category, 'size-8 shrink-0'), words);
+      li.append(picture('icons/' + category, 'size-7'), el('span', 'sr-only', LANG.categories[category]), total);
       $('totals').append(li);
     }
     for (const world of GAME.worlds) {
@@ -125,24 +121,23 @@ if (typeof document !== 'undefined') {
       if (w === world) $('tab-' + w).setAttribute('aria-current', 'page');
       else $('tab-' + w).removeAttribute('aria-current');
     }
-    // Scroll the strip only: scrollIntoView would also move the page.
-    const strip = $('tabs'), tab = $('tab-' + world);
-    strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
-
-    $('world-name').textContent = LANG.worlds[world];
+    // The guide has no lettering for Spiral Mountain, so its name stays as text.
+    $('world-name').replaceChildren(world === 'sm' ? el('span', 'world-title', LANG.worlds[world])
+      : picture('titles/' + world, 'max-h-24 w-auto max-w-full', LANG.worlds[world]));
+    $('world-art').src = 'img/worlds/' + world + '.webp';
     $('panels').replaceChildren();
     for (const category of GAME.categories) {
       const items = GAME.items.filter((i) => i.world === world && i.category === category);
       if (!items.length) continue;
       const panel = el('section', 'panel');
       panel.dataset.category = category;
-      const title = el('h3', 'plank', LANG.categories[category]);
+      const title = el('h3', 'panel-title', LANG.categories[category]);
       title.id = 'title-' + category;
       title.tabIndex = -1;
-      title.prepend(icon(category, 'size-9 shrink-0'));
+      title.prepend(picture('icons/' + category, 'size-9 shrink-0'));
       title.append(el('span', 'panel-count'));
       panel.setAttribute('aria-labelledby', title.id);
-      const list = el('ul', 'p-2');
+      const list = el('ul', 'px-1 py-2');
       for (const item of items) {
         const [name, hint] = LANG.items[item.id];
         const label = el('label', 'row');
@@ -150,7 +145,7 @@ if (typeof document !== 'undefined') {
         box.type = 'checkbox';
         box.value = item.id;
         const words = el('span', 'min-w-0 flex-1');
-        const hintText = el('span', 'block text-[0.95rem] leading-snug text-bark-soft', hint);
+        const hintText = el('span', 'block text-[0.95rem] leading-snug text-dim', hint);
         hintText.id = 'hint-' + item.id;
         const nameText = el('span', 'name', name);
         nameText.id = 'name-' + item.id;
@@ -158,7 +153,7 @@ if (typeof document !== 'undefined') {
         box.setAttribute('aria-describedby', hintText.id);
         words.append(nameText, hintText);
         label.append(box, words);
-        if (item.value) label.append(el('span', 'font-display text-bark-soft', fill(T.noteValue, { n: item.value })));
+        if (item.value) label.append(el('span', 'font-bold text-honey', fill(T.noteValue, { n: item.value })));
         const li = el('li');
         li.append(label);
         list.append(li);
@@ -167,6 +162,9 @@ if (typeof document !== 'undefined') {
       $('panels').append(panel);
     }
     update();
+    // After update(), which sets the tab widths. Scroll the strip only: scrollIntoView would also move the page.
+    const strip = $('tabs'), tab = $('tab-' + world);
+    strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
   }
 
   // Refresh ticks and numbers without rebuilding, so keyboard focus stays put.

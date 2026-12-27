@@ -4,61 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc52e' stroke='%237a3d00' stroke-width='2' d='M5 9h7a4 4 0 1 1 8 0h7v7a4 4 0 1 0 0 8v4H5v-6a4 4 0 1 0 0-7z'/%3E%3C/svg%3E">
+  <link rel="icon" href="img/icons/jiggy.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Original icons, one per category. Not display:none, which would disable the gradient. -->
-  <svg class="absolute size-0" aria-hidden="true">
-    <defs>
-      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a0"/><stop offset=".45" stop-color="#ffc52e"/><stop offset="1" stop-color="#e58a00"/></linearGradient>
-    </defs>
-    <symbol id="i-jiggy" viewBox="0 0 32 32"><path fill="url(#gold)" d="M5 9h7a4 4 0 1 1 8 0h7v7a4 4 0 1 0 0 8v4H5v-6a4 4 0 1 0 0-7z"/></symbol>
-    <symbol id="i-note" viewBox="0 0 32 32"><path fill="url(#gold)" d="M12 5l15-3v19a5 4 0 1 1-4-4V9l-7 1.5V25a5 4 0 1 1-4-4z"/></symbol>
-    <symbol id="i-jinjo" viewBox="0 0 32 32"><path fill="#57b8f0" d="M16 3c2 3 9 5 9 13 0 7-4 12-9 12S7 23 7 16C7 8 14 6 16 3z"/><circle cx="12.5" cy="14" r="3" fill="#fff"/><circle cx="19.5" cy="14" r="3" fill="#fff"/><circle cx="13" cy="14.5" r=".6"/><circle cx="19" cy="14.5" r=".6"/><path fill="#ffc52e" d="M13 18h6l-3 5z"/></symbol>
-    <symbol id="i-glowbo" viewBox="0 0 32 32"><path fill="#ff8fc4" d="M16 6c7 0 11 5 11 11s-3 8-4 11l-3-3-4 3-4-3-3 3c-1-3-4-5-4-11S9 6 16 6z"/><path fill="none" d="M16 6c0-3 2-4 4-4"/><circle cx="12" cy="15" r="1.5" fill="#4a2408"/><circle cx="20" cy="15" r="1.5" fill="#4a2408"/><path fill="none" d="M12 20c2 2 6 2 8 0"/></symbol>
-    <symbol id="i-page" viewBox="0 0 32 32"><path fill="#fff3cf" d="M7 3h13l6 6v20l-4-2-3 2-3-2-3 2-3-2-3 2z"/><path fill="none" stroke="#a3281e" d="M12 12h9M12 17h9M12 22h5"/></symbol>
-    <symbol id="i-honeycomb" viewBox="0 0 32 32"><path fill="url(#gold)" d="M16 2l12 7v14l-12 7-12-7V9z"/><path fill="#7a3d00" d="M16 10l5 3v6l-5 3-5-3v-6z"/></symbol>
-    <symbol id="i-quest" viewBox="0 0 32 32"><path fill="#ff9d3b" d="M4 4h24v17H16l-7 8v-8H4z"/><path fill="none" stroke="#fff" stroke-width="3" d="M16 8v5M16 17v.1"/></symbol>
-    <symbol id="i-move" viewBox="0 0 32 32"><path fill="#e23b2e" d="M4 27C3 12 12 4 28 3c0 5-3 7-6 8 2 0 3 1 3 1-2 4-5 5-9 6 2 0 3 1 3 1-4 4-9 3-13 4z"/><path fill="none" d="M4 29c3-8 8-14 16-19"/></symbol>
-    <symbol id="i-humba" viewBox="0 0 32 32"><path fill="#f0d9a8" d="M16 7l12 22H4z"/><path fill="none" d="M12 2l4 5 4-5"/><path fill="#c0392b" d="M8 21l3-2 3 2 2-2 2 2 3-2 3 2 1 3H7z"/><path fill="#4a2408" d="M16 22l4 7h-8z"/></symbol>
-    <symbol id="i-mumbo" viewBox="0 0 32 32"><path fill="#f7ead0" d="M16 3c8 0 11 5 11 11 0 4-2 5-3 7v7H8v-7c-1-2-3-3-3-7C5 8 8 3 16 3z"/><circle cx="11" cy="14" r="3" fill="#6b2fa0"/><circle cx="21" cy="14" r="3" fill="#6b2fa0"/><path fill="none" d="M13 28v-4M16 28v-4M19 28v-4M16 18v2"/></symbol>
-    <symbol id="i-silo" viewBox="0 0 32 32"><path fill="#8b9a6b" d="M5 18a11 11 0 0 1 22 0v7H5z"/><path fill="#5b6844" d="M3 25h26v4H3z"/><path fill="none" d="M16 7v18"/><circle cx="10" cy="19" r="1.5" fill="#6dff6d"/><circle cx="22" cy="19" r="1.5" fill="#6dff6d"/></symbol>
-    <symbol id="i-world" viewBox="0 0 32 32"><path fill="#57b8f0" d="M3 16a13 13 0 1 0 26 0 13 13 0 1 0-26 0z"/><path fill="#58a83c" d="M4 20l7-9 4 4 4-7 9 12c-2 5-7 9-12 9S6 25 4 20z"/></symbol>
-    <symbol id="i-boss" viewBox="0 0 32 32"><path fill="#58a83c" d="M7 17c0-6 4-9 9-9s9 3 9 9c0 7-4 12-9 12S7 24 7 17z"/><path fill="#3a2a55" d="M2 13c6-1 7-3 14-11 1 6 3 10 14 11-5 3-23 3-28 0z"/><path fill="none" d="M10 18l4 1M22 18l-4 1M12 25c2-2 6-2 8 0"/></symbol>
-    <symbol id="i-game" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#e23b2e"/><circle cx="16" cy="16" r="8.5" fill="#fff"/><circle cx="16" cy="16" r="4" fill="#e23b2e"/></symbol>
-    <symbol id="i-item" viewBox="0 0 32 32"><path fill="#ff8fc4" d="M16 2c6 0 10 10 10 16s-4 11-10 11S6 24 6 18 10 2 16 2z"/><path fill="none" stroke="#fff" stroke-width="3" d="M13 13c0-5 7-4 6 0 0 3-3 3-3 6M16 24v.1"/></symbol>
-  </svg>
-
-  <header class="mx-auto max-w-6xl px-4 pt-6">
-    <div class="text-center">
+  <header class="mx-auto max-w-6xl px-4 pt-4">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
       <h1>
-        <span class="logo" data-text="logo"></span>
-        <span class="tagline" data-text="tagline"></span>
+        <img src="img/logo.webp" width="400" height="203" class="h-auto w-44 sm:w-52" data-alt="logo">
+        <span class="sr-only" data-text="tagline"></span>
       </h1>
-    </div>
-
-    <div class="board mt-5 p-4 sm:p-5">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 class="font-display text-xl" data-text="overall"></h2>
-        <p id="percent" class="ml-auto font-display text-4xl text-honey sm:order-last sm:ml-0"></p>
+      <div class="flex min-w-60 flex-1 flex-wrap items-baseline gap-x-3">
+        <h2 class="text-base" data-text="overall"></h2>
+        <p id="percent" class="ml-auto text-2xl font-bold text-honey"></p>
         <div id="meter" class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-label="overall"></div>
       </div>
-      <ul id="totals" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" data-label="categoryTotals"></ul>
     </div>
+    <ul id="totals" class="mt-3 flex flex-wrap gap-x-5 gap-y-2" data-label="categoryTotals"></ul>
   </header>
 
-  <p id="warning" class="mx-auto mt-4 max-w-6xl rounded-xl border-4 border-white bg-red-800 px-4 py-3 text-lg font-bold text-white" role="alert" hidden></p>
+  <p id="warning" class="mx-auto mt-4 max-w-6xl border-l-8 border-white bg-red-800 px-4 py-3 text-lg font-bold text-white" role="alert" hidden></p>
 
-  <nav class="sticky top-0 z-10 mt-6 lg:static" data-label="worlds">
-    <ul id="tabs" class="relative mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2 lg:flex-wrap lg:justify-center"></ul>
+  <nav class="sticky top-0 z-10 mt-4 border-y border-white/20 bg-night lg:static" data-label="worlds">
+    <ul id="tabs" class="relative mx-auto flex max-w-6xl overflow-x-auto px-2 lg:flex-wrap"></ul>
   </nav>
 
   <main id="main" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-10 lg:scroll-mt-0">
-    <div class="my-4 flex flex-wrap items-center gap-3">
-      <h2 class="world-title"><span id="world-name"></span> <span id="world-count" class="text-honey"></span></h2>
-      <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
-        <label class="button"><input id="hide" type="checkbox" class="size-5 accent-amber-500"><span data-text="hideCompleted"></span></label>
+    <div class="my-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <img id="world-art" width="480" height="424" alt="" class="h-auto w-28 sm:w-48">
+      <h2 class="min-w-0 flex-1"><span id="world-name"></span> <span id="world-count" class="mt-1 block text-xl text-honey"></span></h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="button"><input id="hide" type="checkbox" class="size-5 accent-honey"><span data-text="hideCompleted"></span></label>
         <button id="export" type="button" class="button" data-text="export"></button>
         <button id="import" type="button" class="button" data-text="import"></button>
         <input id="file" type="file" accept=".json,application/json" data-label="import" hidden>
@@ -68,7 +44,7 @@
     <div id="panels" class="gap-5 md:columns-2 lg:columns-3"></div>
   </main>
 
-  <footer class="bg-black/50 px-4 py-5 text-center text-white" data-text="footer"></footer>
+  <footer class="bg-night px-4 py-5 text-center text-base" data-text="footer"></footer>
 
   <script src="data/tooie.js"></script>
   <script src="lang/en.js"></script>

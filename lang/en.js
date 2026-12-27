@@ -26,7 +26,7 @@ var LANG = {
     saveFailed: 'Your browser is not saving progress. Export your save before closing this page.',
     saveDamaged: 'Your stored save could not be read. A copy was kept in this browser, and the checklist starts empty.',
     saveDamagedStuck: 'Your stored save could not be read and could not be copied, so nothing will be saved in this browser. Export your progress before closing.',
-    footer: 'Unofficial fan project. Banjo-Tooie belongs to its owners. Your progress stays in this browser.',
+    footer: 'Unofficial fan project, not affiliated with Rare, Microsoft or Nintendo. Banjo-Tooie and its artwork belong to their owners. Your progress stays in this browser.',
   },
   worlds: {
     sm: 'Spiral Mountain',
