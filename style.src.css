@@ -61,8 +61,8 @@
   .name { @apply block leading-snug font-bold; }
   .row:has(:checked) .name { @apply text-honey; }
 
-  /* A faded Jiggy that lights up when collected */
-  .tick { @apply size-8 shrink-0 cursor-pointer appearance-none; background: url("img/icons/jiggy.webp") center / contain no-repeat; filter: grayscale(1); opacity: 0.45; }
+  /* The category's icon, faded until collected. app.js sets --icon on each panel */
+  .tick { @apply size-8 shrink-0 cursor-pointer appearance-none; background: var(--icon) center / contain no-repeat; filter: grayscale(1); opacity: 0.45; }
   .tick:checked { filter: none; opacity: 1; }
   .tick:focus-visible { opacity: 1; }
 

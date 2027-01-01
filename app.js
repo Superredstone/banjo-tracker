@@ -140,6 +140,7 @@ if (typeof document !== 'undefined') {
       if (!items.length) continue;
       const panel = el('section', 'panel');
       panel.dataset.category = category;
+      panel.style.setProperty('--icon', 'url("img/icons/' + category + '.webp")');
       const title = el('h3', 'panel-title', LANG.categories[category]);
       title.id = 'title-' + category;
       title.tabIndex = -1;
